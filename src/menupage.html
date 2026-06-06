@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Egg Timer</title>
+    <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+   <audio id="click-sound" src="./assets/sounds/click.mp3" preload="auto"></audio>
+   <div class="header-container">
+    <span class="title">Egg Timer &lt;3</span>
+    <button id="minimise-icon"><img src="./assets/shrink 1.png" alt="Minimise" /></button>
+    <button id="close-icon"><img src="./assets/exit 1.png" alt="Close" /></button>
+   </div>
+   <div class="content-container">
+    <img src="./assets/bg_cloud 1.png" alt="Background Cloud" class="bg-cloud" />
+    <h1 class="line">What are you making today?</h1>
+    <div class="eggs-container">
+        <div class="egg-option">
+            <button id="softboiled">
+                <img src="./assets/softegg-removebg-preview 1.png" alt="soft_boiled" />
+            </button>
+            <h1>Soft Boiled</h1>
+        </div>
+        <div class="egg-option">
+            <button id="hardboiled">
+                <img src="./assets/egg_hard-removebg-preview 1.png" alt="hard_boiled" />
+            </button>
+            <h1>Hard Boiled</h1>
+        </div>
+        <div class="egg-option">
+            <button id="fried">
+                <img src="./assets/egg_fried-removebg-preview 1.png" alt="fried" />
+            </button>
+            <h1>Fried Egg</h1>
+        </div>
+        <div class="egg-option">
+            <button id="scrambled">
+                <img src="./assets/egg_scrambled-removebg-preview 1.png" alt="scrambled" />
+            </button>
+            <h1>Scrambled Egg</h1>
+        </div>
+    </div>
+   </div>
+   <script>
+    const { ipcRenderer } = require('electron');
+
+    const clickSound = document.getElementById('click-sound');
+
+    function playClickSound() {
+        clickSound.currentTime = 0;
+        clickSound.play();
+    }
+
+    document.getElementById('softboiled').addEventListener('click', () => {
+        playClickSound();
+
+        setTimeout(() => {
+            ipcRenderer.send('go-to-timer-page', 300);
+        }, 200);
+    });
+
+    document.getElementById('hardboiled').addEventListener('click', () => {
+        playClickSound();
+        setTimeout(() => {
+            ipcRenderer.send('go-to-timer-page', 600);
+        }, 200);
+    });
+
+    document.getElementById('fried').addEventListener('click', () => {
+        playClickSound();
+        setTimeout(() => {
+            ipcRenderer.send('go-to-timer-page', 180);
+        }, 200);
+    });
+
+    document.getElementById('scrambled').addEventListener('click', () => {
+        playClickSound();
+        setTimeout(() => {
+            ipcRenderer.send('go-to-timer-page', 240);
+        }, 200);
+    });
+
+     document.getElementById('close-icon').addEventListener('click', () => {
+        playClickSound();
+        setTimeout(() => {
+            ipcRenderer.send('close-app', 240);
+        }, 200);
+    });
+
+     document.getElementById('minimise-icon').addEventListener('click', () => {
+        playClickSound();
+        ipcRenderer.send('minimise-window', 240);
+    });
+   </script>
+</body>
+</html>

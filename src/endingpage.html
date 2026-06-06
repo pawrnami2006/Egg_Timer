@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width initial-scale=1.0" />
+        <title>Egg Timer</title>
+        <link rel="stylesheet" href="./style.css" />
+    </head>
+    <body>
+        <audio id="click-sound" src="./assets/sounds/click.mp3" preload="auto"></audio>
+        <audio id="ding-sound" src="./assets/sounds/ding.mp3" preload="auto"></audio>
+        <div class="header-container">
+            <span class="title">Egg Timer &lt;3</span>
+            <button id="minimise-icon"><img src="./assets/shrink 1.png" alt="minimise" /></button>
+            <button id="close-icon"><img src="./assets/exit 1.png" alt="close" /></button>
+        </div>
+        <div class="content-container">
+            <img src="./assets/bg_cloud 1.png" alt="background" class="bg-cloud" />
+            <h1 class="line">Your egg is ready!</h1>
+            <div class="egg-animation">
+                <img src="./assets/egg-ooze/soft_1-removebg-preview 1.png" alt="egg" />
+                <img src="./assets/egg-ooze/soft_2-removebg-preview 1.png" alt="egg" />
+                <img src="./assets/egg-ooze/soft_3-removebg-preview 1.png" alt="egg" />
+                <img src="./assets/egg-ooze/soft_4-removebg-preview 1.png" alt="egg" />
+            </div>
+            <div class="button-container">
+                <button id="snooze-button">Snooze</button>
+                <button id="close-button">Close</button>
+            </div>
+        </div>
+        <script>
+            const { ipcRenderer } = require('electron');
+
+            const clickSound = document.getElementById('click-sound');
+            const dingSound = document.getElementById('ding-sound');
+
+            function playClickSound() {
+                clickSound.currentTime = 0;
+                clickSound.play();
+            }
+
+            function playDingSound() {
+                dingSound.currentTime = 0;
+                dingSound.play();
+            }
+            playDingSound();
+
+            document.getElementById('close-button').addEventListener('click', () => {
+                playClickSound();
+                setTimeout(() => {
+                    ipcRenderer.send('go-to-start-page', 180);
+                }, 200);
+            });
+
+            document.getElementById('snooze-button').addEventListener('click', () => {
+                playClickSound();
+                setTimeout(() => {
+                    ipcRenderer.send('go-to-timer-page', 60);
+                }, 200);
+            });
+
+            document.getElementById('close-icon').addEventListener('click', () => {
+                playClickSound();
+                setTimeout(() => {
+                    ipcRenderer.send('close-app');
+                }, 200);
+            });
+
+            document.getElementById('minimise-icon').addEventListener('click', () => {
+                playClickSound();
+                ipcRenderer.send('minimise-window');
+            });
+        </script>
+    </body>
+</html>
